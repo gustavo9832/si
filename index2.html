@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Jovem News — Portal</title>
+    <link rel="icon" type="image/png" href="/images%20(2).jfif">
+    <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div class="brand">
+            <img src="/images%20(2).jfif" alt="Jovem News logo">
+            <div>
+                <h1>Jovem News</h1>
+                <p class="small">Cobertura em tempo real • Análises confiáveis</p>
+            </div>
+        </div>
+        <div class="controls">
+            <button class="toggle" id="themeToggle" aria-pressed="false" title="Alternar tema">
+                <!-- ícone trocado dinamicamente pelo script -->
+                <svg id="themeIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 7a5 5 0 100 10 5 5 0 000-10z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-grid">
+        <section class="card fade-in">
+            <div class="headline">
+                <div>
+                    <h2 class="article-title">Quaest: desaprovação do governo Lula se mantém em 51%; e aprovação, em 46%</h2>
+                    <p class="lead">Acompanhe a análise completa e os números da pesquisa Quaest — margem de erro de 2 pontos.</p>
+                    <div class="meta">
+                        <span class="timestamp">Atualizado em 17/09/2025</span>
+                    </div>
+                    <p class="content">A desaprovação do governo Lula (PT) segue em 51%, segundo pesquisa Quaest divulgada nesta quarta-feira (17). A aprovação da gestão do presidente também se manteve igual em relação ao levantamento do mês passado e está em 46%.</p>
+                    <div class="links"><a href="noticia1.html" target="_blank">Saiba mais →</a></div>
+                </div>
+                <div>
+                    <img data-src="lul.webp" alt="Lula" class="lazy">
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="listing">
+                <article class="news-item card">
+                    <img data-src="../SUSPEITA-MORTE-DELEGADO-2.webp" alt="Morte ex-delegado" class="lazy">
+                    <div>
+                        <h3>Suspeito por morte de ex-delegado-geral é detido em SP</h3>
+                        <p>O suspeito foi levado à sede do DHPP. Polícia Civil não detalhou local da detenção.</p>
+                        <div class="small links"><a href="noticia2.html" target="_blank">Saiba Mais</a></div>
+                    </div>
+                </article>
+
+                <article class="news-item card">
+                    <img data-src="../eduardo-bolsonaro-df-star-848x477.webp" alt="Bolsonaro notícia" class="lazy">
+                    <div>
+                        <h3>Bolsonaro passará a noite internado em observação</h3>
+                        <p>Ex-presidente foi ao Hospital DF Star em Brasília após mal-estar, diz Flávio Bolsonaro.</p>
+                        <div class="small links"><a href="noticia3.html" target="_blank">Saiba Mais</a></div>
+                    </div>
+                </article>
+            </div>
+
+            <footer>©Todos direitos reservados - Jovem News</footer>
+        </section>
+
+        <aside class="card fade-in">
+            <div style="position:relative">
+                <div class="corner-badge">Top</div>
+                <h3 class="kicker">Destaques</h3>
+                <div class="underlay" style="margin-top:12px"></div>
+            </div>
+
+            <div class="listing" style="margin-top:14px">
+                <div class="news-item">
+                    <img data-src="lul.webp" alt="Pesquisa Quaest" class="lazy">
+                    <div><h3>Pesquisa Quaest</h3><p>Desaprovação em 51%</p></div>
+                </div>
+                <div class="news-item">
+                    <img data-src="../SUSPEITA-MORTE-DELEGADO-2.webp" alt="Delegado" class="lazy">
+                    <div><h3>Operação policial</h3><p>Suspeito detido em SP</p></div>
+                </div>
+            </div>
+            <div style="height:14px"></div>
+            <div class="small">Assine nossa newsletter para receber alertas.</div>
+        </aside>
+    </main>
+</div>
+
+<script>
+    // Tema e carregamento preguiçoso (lazy) das imagens
+    (function(){
+        const root = document.documentElement;
+        const btn = document.getElementById('themeToggle');
+
+        // aplica tema salvo (se houver)
+        const preferred = localStorage.getItem('jn-theme');
+        if(preferred) root.setAttribute('data-theme', preferred);
+
+        btn.addEventListener('click', ()=>{
+            const cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', cur);
+            localStorage.setItem('jn-theme', cur);
+            btn.setAttribute('aria-pressed', cur === 'dark' ? 'true' : 'false');
+        });
+
+        // Lazy load simples: usa IntersectionObserver quando disponível
+        function loadImage(img){
+            if(!img.dataset.src) return;
+            img.src = img.dataset.src;
+            img.addEventListener('load', ()=> img.classList.add('loaded'));
+        }
+
+        if('IntersectionObserver' in window){
+            const io = new IntersectionObserver((entries, observer)=>{
+                entries.forEach(entry=>{
+                    if(entry.isIntersecting){
+                        loadImage(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {rootMargin: '100px'});
+            document.querySelectorAll('img.lazy').forEach(i => io.observe(i));
+        } else {
+            document.querySelectorAll('img.lazy').forEach(loadImage);
+        }
+
+    })();
+</script>
+</body>
+</html>
